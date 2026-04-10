@@ -1,17 +1,7 @@
-/*import React from 'react';
-
-function SignUp() {
-    return ( 
-        <h1>SignUp</h1>
-     );
-}
-
-export default SignUp;*/
-
 import React, { useState } from 'react';
 
 function SignUp() {
-  const [isLogin, setIsLogin] = useState(true); // toggle mode
+  const [isLogin, setIsLogin] = useState(true);
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loggedIn, setLoggedIn] = useState(!!localStorage.getItem('token'));
@@ -60,53 +50,80 @@ function SignUp() {
     const token = localStorage.getItem('token');
     window.location.href = `https://zerodha-dashboard-ph0n.onrender.com?token=${token}`;
   };
-  
+
   return (
-    <div style={{ textAlign: 'center', marginTop: '50px' }}>
-      <h2>{isLogin ? 'Login' : 'Signup'}</h2>
+    <div className="container d-flex justify-content-center align-items-center" style={{ minHeight: "80vh" }}>
+      
+      <div className="card shadow p-4" style={{ width: "100%", maxWidth: "400px", borderRadius: "12px" }}>
+        
+        <h3 className="text-center mb-4">
+          {isLogin ? 'Login to your account' : 'Create your account'}
+        </h3>
 
-      {!loggedIn ? (
-        <>
-          <form onSubmit={handleSubmit} style={{ margin: '20px auto', maxWidth: '300px' }}>
-            <input
-              type="text"
-              placeholder="Username"
-              value={username}
-              onChange={e => setUsername(e.target.value)}
-              required
-              style={{ padding: '10px', width: '100%', marginBottom: '10px' }}
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              required
-              style={{ padding: '10px', width: '100%', marginBottom: '10px' }}
-            />
-            <button type="submit" style={{ padding: '10px 20px' }}>
-              {isLogin ? 'Login' : 'Signup'}
-            </button>
-          </form>
+        {!loggedIn ? (
+          <>
+            <form onSubmit={handleSubmit}>
+              
+              <div className="mb-3">
+                <input
+                  type="text"
+                  placeholder="Username"
+                  value={username}
+                  onChange={e => setUsername(e.target.value)}
+                  required
+                  className="form-control"
+                />
+              </div>
 
-          <p>
-            {isLogin ? "Don't have an account?" : 'Already have an account?'}{' '}
-            <button onClick={() => setIsLogin(!isLogin)} style={{ color: 'blue', border: 'none', background: 'none' }}>
-              {isLogin ? 'Signup' : 'Login'}
+              <div className="mb-3">
+                <input
+                  type="password"
+                  placeholder="Password"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  required
+                  className="form-control"
+                />
+              </div>
+
+              <button type="submit" className="btn btn-primary w-100">
+                {isLogin ? 'Login' : 'Signup'}
+              </button>
+
+            </form>
+
+            <p className="text-center mt-3">
+              {isLogin ? "Don't have an account?" : 'Already have an account?'}{" "}
+              <span 
+                onClick={() => setIsLogin(!isLogin)} 
+                style={{ color: "#0d6efd", cursor: "pointer" }}
+              >
+                {isLogin ? 'Signup' : 'Login'}
+              </span>
+            </p>
+          </>
+        ) : (
+          <div className="text-center">
+            <p className="mb-3">✅ You are logged in!</p>
+
+            <button 
+              onClick={handleDashboardRedirect} 
+              className="btn btn-success w-100 mb-2"
+            >
+              Go to Dashboard
             </button>
-          </p>
-        </>
-      ) : (
-        <>
-          <p>✅ You are logged in!</p>
-          <button onClick={handleDashboardRedirect} style={{ marginRight: '10px', padding: '10px 20px' }}>
-            Go to Dashboard
-          </button>
-          <button onClick={handleLogout} style={{ padding: '10px 20px', background: 'red', color: 'white' }}>
-            Logout
-          </button>
-        </>
-      )}
+
+            <button 
+              onClick={handleLogout} 
+              className="btn btn-danger w-100"
+            >
+              Logout
+            </button>
+          </div>
+        )}
+
+      </div>
+
     </div>
   );
 }
