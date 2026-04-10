@@ -16,6 +16,10 @@ code {
   margin-left: 40px;
 }
 
+.nav-link:hover {
+  color: #387ed1;
+}
+
 #supportHero{
   background-color: rgb(56,126,209);
   color: white;
